@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos Atómicos — Proyecto Escolar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --ink: #1A1714;
+    --ink-light: #4A3F35;
+    --brown: #8B6F5E;
+    --brown-light: #C4A882;
+    --rust: #A0522D;
+    --gold: #C4961A;
+    --rule: #BFB09A;
+    --white: #FDFAF5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px);
+  }
+  .cover-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cover-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 1.5rem;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 7vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    color: var(--cream);
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: var(--brown-light);
+  }
+  .cover-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--brown-light);
+    margin: 1.5rem auto;
+  }
+  .cover-sub {
+    font-size: 16px;
+    font-style: italic;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 3rem;
+  }
+
+  /* TEAM CARD */
+  .team-card {
+    display: inline-block;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 1.25rem 2.5rem;
+    text-align: center;
+  }
+  .team-card-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 0.75rem;
+  }
+  .team-names {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .team-names li {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--cream);
+    position: relative;
+  }
+  .team-names li:not(:last-child)::after {
+    content: '·';
+    position: absolute;
+    right: -1.1rem;
+    color: var(--brown-light);
+  }
+  /* editable placeholder style */
+  .team-names li.placeholder {
+    color: rgba(196,168,130,0.5);
+    font-style: italic;
+  }
+
+  /* INTRO STRIP */
+  .intro-strip {
+    background: var(--cream-dark);
+    border-top: 2px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.25rem 2rem;
+    text-align: center;
+  }
+  .intro-strip p {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brown);
+    font-weight: 400;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* MODEL SECTION */
+  .model {
+    margin-bottom: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .model:last-child { border-bottom: none; }
+
+  .model-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .model-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--rule);
+    flex-shrink: 0;
+    width: 48px;
+    text-align: right;
+  }
+  .model-title-block { flex: 1; border-left: 2px solid var(--gold); padding-left: 1rem; }
+  .model-year {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .model-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .model-nickname {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--brown);
+    margin-top: 2px;
+  }
+
+  /* BODY LAYOUT: image + text side by side */
+  .model-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 620px) {
+    .model-body { grid-template-columns: 1fr; }
+    .model-number { font-size: 36px; width: auto; }
+  }
+
+  /* IMAGE BOX */
+  .model-image-box {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--cream-dark);
+    text-align: center;
+  }
+  .model-image-box img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .model-image-caption {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--brown);
+    padding: 8px 10px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  /* TEXT CONTENT */
+  .model-idea {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-light);
+    border-left: 3px solid var(--brown-light);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.65;
+  }
+
+  .section-label {
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brown);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  ul.feat {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+  ul.feat li {
+    font-size: 14px;
+    padding: 4px 0 4px 1.1rem;
+    border-bottom: 1px dotted var(--rule);
+    position: relative;
+    color: var(--ink-light);
+    line-height: 1.55;
+  }
+  ul.feat li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--brown-light);
+    font-weight: 600;
+  }
+  ul.feat li:last-child { border-bottom: none; }
+
+  .limitation-block {
+    background: var(--cream-dark);
+    border-left: 3px solid var(--rust);
+    padding: 0.6rem 0.85rem;
+    border-radius: 0 2px 2px 0;
+    margin-top: 0.75rem;
+  }
+  .limitation-block .section-label { margin-top: 0; color: var(--rust); }
+  .limitation-block ul.feat li::before { color: var(--rust); }
+  .limitation-block ul.feat li { border-bottom-color: rgba(160,82,45,0.15); }
+
+  .highlight-block {
+    background: rgba(196,150,26,0.1);
+    border-left: 3px solid var(--gold);
+    padding: 0.6rem 0.85rem;
+    border-radius: 0 2px 2px 0;
+    margin-top: 0.75rem;
+  }
+  .highlight-block .section-label { margin-top: 0; color: var(--gold); }
+  .highlight-block ul.feat li::before { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.45);
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PORTADA ===== -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-label"> Electrónica </div>
+    <h1>Modelos<br><em>Atómicos</em></h1>
+    <div class="cover-rule"></div>
+    <p class="cover-sub">La evolución del átomo desde la filosofía griega hasta la mecánica cuántica</p>
+
+    <!-- INTEGRANTES — reemplazá los nombres aquí -->
+    <div class="team-card">
+      <div class="team-card-label">Integrantes</div>
+      <ul class="team-names">
+        <li>Brondo Julieta</li>
+        <li>Mamani Abigaíl</li>
+        <li>Pelaez Benjamín</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="intro-strip">
+  <p>Historia de los modelos atómicos &nbsp;·&nbsp; 7 modelos &nbsp;·&nbsp; Siglo V a.C. — Actualidad</p>
+</div>
+
+<!-- ===== CONTENIDO ===== -->
+<main>
+
+  <!-- 1. DEMÓCRITO -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">1</div>
+      <div class="model-title-block">
+        <div class="model-year">Siglo V a.C.</div>
+        <div class="model-name">Demócrito y Leucipo</div>
+        <div class="model-nickname">El átomo filosófico</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <!-- REEMPLAZÁ src con tu imagen -->
+        <img src="assets/democrito.jpg" alt="Modelo de Demócrito">
+        <div class="model-image-caption">Representación del modelo atómico de Demócrito</div>
+      </div>
+      <div>
+        <p class="model-idea">La materia está formada por partículas muy pequeñas, indivisibles y eternas llamadas átomos.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>Los átomos son indivisibles e indestructibles</li>
+          <li>Existen diferentes tipos según su forma y tamaño</li>
+          <li>Entre los átomos hay vacío</li>
+          <li>Los cambios en la materia se deben a la combinación y separación de átomos</li>
+        </ul>
+        <div class="highlight-block">
+          <div class="section-label">Importancia</div>
+          <ul class="feat">
+            <li>Fue una idea filosófica, no experimental</li>
+            <li>Sentó las bases del pensamiento atómico moderno</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DALTON -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">2</div>
+      <div class="model-title-block">
+        <div class="model-year">1803</div>
+        <div class="model-name">John Dalton</div>
+        <div class="model-nickname">El átomo indivisible</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <img src="assets/dalton.png" alt="Modelo de Dalton">
+        <div class="model-image-caption">Representación del modelo atómico de Dalton</div>
+      </div>
+      <div>
+        <p class="model-idea">La materia está formada por átomos indivisibles que se combinan en proporciones fijas.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>Los átomos de un mismo elemento son iguales entre sí</li>
+          <li>Los átomos de distintos elementos son diferentes</li>
+          <li>Los compuestos se forman por unión de átomos en proporciones simples</li>
+          <li>En las reacciones, los átomos no se crean ni se destruyen, solo se reorganizan</li>
+        </ul>
+        <div class="limitation-block">
+          <div class="section-label">Limitaciones</div>
+          <ul class="feat">
+            <li>No explica la existencia de partículas subatómicas</li>
+            <li>No contempla isótopos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. THOMSON -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">3</div>
+      <div class="model-title-block">
+        <div class="model-year">1904</div>
+        <div class="model-name">J. J. Thomson</div>
+        <div class="model-nickname">"Budín de pasas"</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <img src="assets/thomson.jpg" alt="Modelo de Thomson">
+        <div class="model-image-caption">Representación del modelo atómico de Thomson</div>
+      </div>
+      <div>
+        <p class="model-idea">El átomo es una esfera de carga positiva con electrones incrustados — descubrió el electrón.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>Descubre el electrón (carga negativa)</li>
+          <li>El átomo es eléctricamente neutro</li>
+          <li>Los electrones están distribuidos dentro de una masa positiva</li>
+        </ul>
+        <div class="limitation-block">
+          <div class="section-label">Limitaciones</div>
+          <ul class="feat">
+            <li>No explica el núcleo atómico</li>
+            <li>No justifica los espectros atómicos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RUTHERFORD -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">4</div>
+      <div class="model-title-block">
+        <div class="model-year">1911</div>
+        <div class="model-name">Ernest Rutherford</div>
+        <div class="model-nickname">Núcleo y espacio vacío</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <img src="assets/rutherford.png" alt="Modelo de Rutherford">
+        <div class="model-image-caption">Representación del modelo atómico de Rutherford</div>
+      </div>
+      <div>
+        <p class="model-idea">El átomo tiene un núcleo pequeño, denso y positivo, con electrones girando alrededor.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>El núcleo concentra casi toda la masa del átomo</li>
+          <li>La mayor parte del átomo es espacio vacío</li>
+          <li>Los electrones orbitan alrededor del núcleo</li>
+        </ul>
+        <div class="highlight-block">
+          <div class="section-label">Aporte clave</div>
+          <ul class="feat">
+            <li>Experimento de la lámina de oro</li>
+          </ul>
+        </div>
+        <div class="limitation-block">
+          <div class="section-label">Limitaciones</div>
+          <ul class="feat">
+            <li>Según la física clásica, los electrones deberían perder energía y caer al núcleo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. BOHR -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">5</div>
+      <div class="model-title-block">
+        <div class="model-year">1913</div>
+        <div class="model-name">Niels Bohr</div>
+        <div class="model-nickname">Órbitas con energía fija</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <img src="assets/bohr.jpg" alt="Modelo de Bohr">
+        <div class="model-image-caption">Representación del modelo atómico de Bohr</div>
+      </div>
+      <div>
+        <p class="model-idea">Los electrones se mueven en órbitas fijas con niveles de energía definidos y cuantizados.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>Cada órbita tiene una energía específica</li>
+          <li>Los electrones pueden saltar de nivel absorbiendo o emitiendo energía</li>
+          <li>Explica el espectro del hidrógeno</li>
+        </ul>
+        <div class="limitation-block">
+          <div class="section-label">Limitaciones</div>
+          <ul class="feat">
+            <li>Solo funciona bien para átomos con un electrón</li>
+            <li>No explica átomos más complejos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SOMMERFELD -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">6</div>
+      <div class="model-title-block">
+        <div class="model-year">1916</div>
+        <div class="model-name">Arnold Sommerfeld</div>
+        <div class="model-nickname">Órbitas elípticas</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <img src="assets/sommerfield.jpg" alt="Modelo de Sommerfeld">
+        <div class="model-image-caption">Representación del modelo atómico de Sommerfeld</div>
+      </div>
+      <div>
+        <p class="model-idea">Mejora el modelo de Bohr incorporando órbitas elípticas y subniveles de energía.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>Las órbitas pueden ser circulares o elípticas</li>
+          <li>Introduce subniveles de energía</li>
+          <li>Explica mejor ciertos detalles de los espectros atómicos</li>
+        </ul>
+        <div class="limitation-block">
+          <div class="section-label">Limitaciones</div>
+          <ul class="feat">
+            <li>Sigue usando órbitas definidas</li>
+            <li>No se ajusta completamente a la mecánica cuántica</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. MECÁNICO-CUÁNTICO -->
+  <div class="model">
+    <div class="model-header">
+      <div class="model-number">7</div>
+      <div class="model-title-block">
+        <div class="model-year">1926 — Actualidad</div>
+        <div class="model-name">Modelo Mecánico-Cuántico</div>
+        <div class="model-nickname">Schrödinger · Heisenberg</div>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="model-image-box">
+        <img src="assets/modelo cuantico.jpg" alt="Modelo Mecánico-Cuántico">
+        <div class="model-image-caption">Representación del modelo mecánico-cuántico actual</div>
+      </div>
+      <div>
+        <p class="model-idea">Los electrones no tienen órbitas fijas, sino regiones de probabilidad llamadas orbitales.</p>
+        <div class="section-label">Características</div>
+        <ul class="feat">
+          <li>El electrón se describe mediante funciones de onda</li>
+          <li>Principio de incertidumbre: no se puede conocer posición y velocidad simultáneamente</li>
+          <li>Existen distintos tipos de orbitales: s, p, d, f</li>
+          <li>Es el modelo más aceptado actualmente</li>
+        </ul>
+        <div class="highlight-block">
+          <div class="section-label">Importancia</div>
+          <ul class="feat">
+            <li>Explica el comportamiento real del átomo</li>
+            <li>Base de la química moderna y la física cuántica</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Proyecto de Electrónica &nbsp;·&nbsp; Modelos Atómicos &nbsp;·&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>
